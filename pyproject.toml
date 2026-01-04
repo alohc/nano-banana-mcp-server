@@ -1,0 +1,46 @@
+[project]
+name = "nano-banana-mcp-server"
+version = "0.1.0"
+description = "MCP server for Gemini image generation (Nano Banana)"
+requires-python = ">=3.10"
+readme = "README.md"
+license = {text = "MIT"}
+dependencies = [
+    "mcp>=1.2.0",
+    "pydantic>=2.0.0",
+    "google-genai>=0.5.0",
+    "pillow>=10.0.0",
+]
+
+[project.scripts]
+nano-banana-mcp-server = "nano_banana_mcp_server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "pyright>=1.1.389",
+    "ruff>=0.7.3",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/nano_banana_mcp_server"]
+
+[tool.ruff]
+line-length = 99
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[tool.pyright]
+pythonVersion = "3.10"
+typeCheckingMode = "basic"
+reportMissingTypeStubs = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
